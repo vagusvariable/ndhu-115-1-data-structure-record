@@ -41,7 +41,7 @@ Bst_t * search(Bst_t * root, int key) {
     }
 }
 
-int delete_node(Bst_t * root, int key) {
+Bst_t * delete_node(Bst_t * root, int key) {
     // base case, not found
     if (root == NULL) {
         return root;
@@ -75,7 +75,9 @@ int delete_node(Bst_t * root, int key) {
             return temp;
         }
         // 4.
-        Bst_t * succ = rightmost(root);
+        // max of left or
+        // min of right 
+        Bst_t * succ = leftmost(root->right);
         
         root->key = succ->key;
         root->right = delete_node(root->right, succ->key);

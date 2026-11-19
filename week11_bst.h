@@ -9,7 +9,7 @@ typedef struct s_bst_node {
 
 Bst_t * insert(Bst_t * root, int key);
 Bst_t * search(Bst_t * root, int key);
-int delete_node(Bst_t * root, int key);
+Bst_t * delete_node(Bst_t * root, int key);
 Bst_t * leftmost(Bst_t * root);
 Bst_t * rightmost(Bst_t * root);
 Bst_t * get_pred(Bst_t * root, int target);
