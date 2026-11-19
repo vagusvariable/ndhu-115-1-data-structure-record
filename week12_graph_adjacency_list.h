@@ -1,0 +1,23 @@
+#ifndef __GRAPH_ADJA_LIST_H__
+#define __GRAPH_ADJA_LIST_H__
+
+#include <stdlib.h>
+
+struct gnode {
+    int data;
+    int weight;
+    struct gnode * next;
+};
+
+typedef struct graph {
+    size_t size;
+    struct gnode * mat;
+} graph_t;
+
+// basic operations
+void init_graph(graph_t * gptr, int size);
+void free_graph(graph_t * gptr);
+void add_edge(graph_t * gptr, int i, int j, int weight);
+void display_list(graph_t * gptr);
+
+#endif
