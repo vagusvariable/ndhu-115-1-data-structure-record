@@ -3,13 +3,14 @@
 
 #include <stdlib.h>
 
+// list: its neighbors
 struct gnode {
     int data;
     int weight;
     struct gnode * next;
 };
 
-typedef struct graph {
+typedef struct {
     size_t size;
     struct gnode * mat;
 } graph_t;
