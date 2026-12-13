@@ -42,3 +42,8 @@
 
 # build folder storing executables
 build/
+
+.vscode/
+
+p1.c
+p2.c
