@@ -1,3 +1,5 @@
+#include <stdio.h>
+#include <stdbool.h>
 #include "week12_graph_adjacency_list.h"
 
 int main() {
@@ -17,6 +19,11 @@ int main() {
     add_edge(&graph, 2, 3, 1);
     add_edge(&graph, 3, 2, 1);
     display_list(&graph);
+    bool visited[4] = {false};
+
+    dfs(&graph, 3, visited);
+    putchar('\n');
+    bfs(&graph, 3);
     free_graph(&graph);
     return 0;
 }

@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
+#include <string.h>
 #include "week12_graph_adjacency_list.h"
 
 void init_graph(graph_t * gptr, int size) {
@@ -60,6 +62,55 @@ void display_list(graph_t * gptr) {
             }
             else {
                 printf("%d(%d) -> ", ptr->data, ptr->weight);
+            }
+            ptr = ptr->next;
+        }
+    }
+}
+
+// Depth-First Search
+void dfs(graph_t * gptr, int vertex, bool * visited) {
+    visited[vertex] = true;
+    printf("%d ", vertex);
+    struct gnode * ptr = gptr->mat[vertex].next;
+
+    while (ptr != NULL) {
+        int neighbor = ptr->data;
+
+        if (!visited[neighbor]) {
+            dfs(gptr, neighbor, visited);
+        }
+        ptr = ptr->next;
+    }
+}
+
+// Breadth-First Search
+void bfs(graph_t * gptr, int start) {
+    bool visited[gptr->size];
+
+    memset(visited, false, sizeof(visited));
+    int queue[gptr->size];
+    int front = 0;
+    int rear = 0;
+
+    queue[rear] = start;
+    rear++;
+    visited[start] = true;
+
+    while (front < rear) {
+        int vertex = queue[front];
+        
+        front++;
+        printf("%d ", vertex);
+        struct gnode * ptr = gptr->mat[vertex].next;
+
+        while (ptr != NULL) {
+            int neighbor = ptr->data;
+
+            if (!visited[neighbor]) {
+                visited[neighbor] = true;
+                queue[rear] = neighbor;
+                rear++;
             }
             ptr = ptr->next;
         }

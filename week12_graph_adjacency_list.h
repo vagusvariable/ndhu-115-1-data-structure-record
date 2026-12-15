@@ -20,5 +20,7 @@ void init_graph(graph_t * gptr, int size);
 void free_graph(graph_t * gptr);
 void add_edge(graph_t * gptr, int i, int j, int weight);
 void display_list(graph_t * gptr);
+void dfs(graph_t * gptr, int vertex, bool * visited);
+void bfs(graph_t * gptr, int start);
 
 #endif
