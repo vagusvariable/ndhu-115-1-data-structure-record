@@ -13,7 +13,15 @@ int main() {
     add_edge(&graph, 2, 1, 1);
     add_edge(&graph, 2, 3, 1);
     add_edge(&graph, 3, 2, 1);
+    display_matrix(&graph);
 
+    delete_edge(&graph, 1, 2);
+    display_matrix(&graph);
+
+    add_node(&graph);
+    display_matrix(&graph);
+
+    delete_node(&graph, 0);
     display_matrix(&graph);
 
     free_graph(&graph);

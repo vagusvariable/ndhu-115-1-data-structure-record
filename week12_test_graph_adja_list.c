@@ -24,6 +24,17 @@ int main() {
     dfs(&graph, 3, visited);
     putchar('\n');
     bfs(&graph, 3);
+    putchar('\n');
+
+    delete_edge(&graph, 1, 2);
+    display_list(&graph);
+
+    add_node(&graph);
+    display_list(&graph);
+
+    delete_node(&graph, 0);
+    display_list(&graph);
+
     free_graph(&graph);
     return 0;
 }
