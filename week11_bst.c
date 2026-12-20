@@ -30,7 +30,10 @@ Bst_t * insert(Bst_t * root, int key) {
 }
 
 Bst_t * search(Bst_t * root, int key) {
-    if (root == NULL || root->key == key) {
+    if (root == NULL) {
+        return NULL;
+    }
+    if (root->key == key) {
         return root;
     }
     if (root->key < key) {
@@ -41,6 +44,9 @@ Bst_t * search(Bst_t * root, int key) {
     }
 }
 
+// 找到
+// 刪掉
+// 接回去
 Bst_t * delete_node(Bst_t * root, int key) {
     // base case, not found
     if (root == NULL) {
