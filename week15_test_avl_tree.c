@@ -29,6 +29,7 @@ int main(void) {
     key = 8;
     root = avl_delete(root, key);
     printf("After deleting %d:\n", key);
+    inorder(root);
     putchar('\n');
     free_avl_tree(root);
     return 0;

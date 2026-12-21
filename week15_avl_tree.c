@@ -117,10 +117,7 @@ avl_node_t * avl_insert(avl_node_t * root, int key) {
 }
 
 avl_node_t * avl_search(avl_node_t * root, int key) {
-    if (root == NULL) {
-        return NULL;
-    }
-    if (root->key == key) {
+    if (root == NULL || root->key == key) {
         return root;
     }
     if (key < root->key) {
@@ -132,6 +129,13 @@ avl_node_t * avl_search(avl_node_t * root, int key) {
 static avl_node_t * find_min(avl_node_t * root) {
     while (root->left != NULL) {
         root = root->left;
+    }
+    return root;
+}
+
+static avl_node_t * find_max(avl_node_t * root) {
+    while (root->right != NULL) {
+        root = root->right;
     }
     return root;
 }

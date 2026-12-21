@@ -23,6 +23,8 @@ void free_deap(deap_t * heap) {
     heap->capacity = 0;
 }
 
+// 2: min heap
+// 3: max heap
 static bool is_min_heap(int i) {
     while (i > 3) {
         i /= 2;
@@ -30,13 +32,19 @@ static bool is_min_heap(int i) {
     return i == 2;
 }
 
+// 1. 找到目前 node 所在層的第一個 index（level_base）
+// 2. 計算同層左右子樹的距離（offset）
+// 3. 找到對應 node，如果超出 heap 範圍，就一直往上找 parent
 static int get_partner(int i, int size) {
     int level_base = 1;
 
+    // 1.
     while (level_base * 2 <= i) {
         level_base *= 2;
     }
+    // 2.
     int offset = level_base / 2;
+    // 3.
     int partner;
 
     if (is_min_heap(i)) {
@@ -98,7 +106,7 @@ static int trickle_down_max(deap_t * heap, int i, int val) {
     while (i * 2 <= heap->size) {
         int child = i * 2;
 
-        if (child + 2 <= heap->size && heap->data[child + 1] > heap->data[child]) {
+        if (child + 1 <= heap->size && heap->data[child + 1] > heap->data[child]) {
             child++;
         }
         if (val >= heap->data[child]) {
@@ -115,7 +123,6 @@ static bool reserve_deap(deap_t * heap, int required_size) {
     if (required_size <= heap->capacity) {
         return true;
     }
-
     int new_capacity = heap->capacity * 2;
 
     while (new_capacity < required_size) {
@@ -131,6 +138,11 @@ static bool reserve_deap(deap_t * heap, int required_size) {
     return true;
 }
 
+// 1. 將新元素放在 array 最後面
+// 2. 判斷新位置屬於 Min Heap 還是 Max Heap
+// 3. 找到 corresponding node
+// 4. 比較新元素與 corresponding node
+// 5. 決定要在目前 Heap 向上調整，還是移到另一邊向上調整
 bool insert_deap(deap_t * heap, int val) {
     if (heap->data == NULL) {
         return false;
@@ -185,6 +197,11 @@ bool get_max(deap_t * heap, int * result) {
     return true;
 }
 
+// 1. 取出要刪除的 root。
+// 2. 將最後一個元素移到 root。
+// 3. 在該側 Heap 做 trickle_down。
+// 4. 檢查對應節點關係。
+// 5. 如果違反 DEAP 的跨 Heap 性質，交換並在另一側做 trickle_up。
 bool delete_min(deap_t * heap, int * result) {
     if (heap->size < 2) {
         return false;
