@@ -1,6 +1,11 @@
 #ifndef __BST_H__
 #define __BST_H__
 
+// binary search tree, BST
+// 不重複 key
+// subtrees also bst, null also bst
+// inorder 小→大
+
 typedef struct s_bst_node {
     int key;
     struct s_bst_node * left;

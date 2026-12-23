@@ -47,3 +47,8 @@ build/
 
 p1.c
 p2.c
+
+bonus.h
+bonus.c
+main.c
+README.txt

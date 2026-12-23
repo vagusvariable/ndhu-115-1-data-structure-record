@@ -201,13 +201,12 @@ bool get_max(deap_t * heap, int * result) {
 // 2. 將最後一個元素移到 root。
 // 3. 在該側 Heap 做 trickle_down。
 // 4. 檢查對應節點關係。
-// 5. 如果違反 DEAP 的跨 Heap 性質，交換並在另一側做 trickle_up。
+// 5. 如果違反 Deap 的跨 Heap 性質，交換並在另一側做 trickle_up。
 bool delete_min(deap_t * heap, int * result) {
     if (heap->size < 2) {
         return false;
     }
     *result = heap->data[2];
-
     if (heap->size == 2) {
         heap->size = 1;
         return true;

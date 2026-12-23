@@ -85,21 +85,39 @@ static void shift_down(max_heap_t * heap, int index) {
     }
 }
 
+// // iterative
+// static void shift_down(max_heap_t * heap, int index) {
+//     while (1) {
+//         int largest = index;
+//         int left = get_left_child(index);
+//         int right = get_right_child(index);
+
+//         if (left < heap->size && heap->itemset[left] > heap->itemset[largest]) {
+//             largest = left;
+//         }
+//         if (right < heap->size && heap->itemset[right] > heap->itemset[largest]) {
+//             largest = right;
+//         }
+//         if (largest == index) {
+//             break;
+//         }
+//         swap(&heap->itemset[index], &heap->itemset[largest]);
+//         index = largest;
+//     }
+// }
+
 // delete
 int pop(max_heap_t * heap, int * result) {
     if (heap == NULL || heap->itemset == NULL || 
         result == NULL || heap->size <= 0) {
         return 0;
     }
-    if (heap->size == 1) {
-        heap->size--;
-        *result = heap->itemset[0];
-        return 1;
-    }
     *result = heap->itemset[0];
-    swap(&heap->itemset[0], &heap->itemset[heap->size - 1]);
+    heap->itemset[0] = heap->itemset[heap->size - 1];
     heap->size--;
-    shift_down(heap, 0);
+    if (heap->size > 0) {
+        shift_down(heap, 0);
+    }
     return 1;
 }
 
@@ -140,7 +158,8 @@ int is_max_heap(max_heap_t * heap) {
     if (heap == NULL || heap->itemset == NULL) {
         return 0;
     }
-    // i < (heap->size - 2) / 2 可能越界
+    // (heap->size / 2) - 1
+    // i <= (heap->size - 2) / 2 可能 -1
     for (int i = 0; i < heap->size / 2; i++) {
         int left = get_left_child(i);
         int right = get_right_child(i);
@@ -160,7 +179,7 @@ int is_max_heap(max_heap_t * heap) {
 // push?
 int insert(max_heap_t * heap, int key) {
     if (heap == NULL || heap->itemset == NULL || 
-        heap->size == heap->capacity) {
+        heap->size >= heap->capacity) {
         return 0;
     }
     // insert at the end

@@ -170,10 +170,11 @@ int insert(min_max_heap_t * heap, int key) {
 
 // (3) find extremum among descendants
 // (A) has no children
-// (B) extremum is a child (has children no grandchildren
-// (C) extremum is a grandchild (has grandchildren
+
 // (a) violate the property
 // (b) no violation
+// (B) extremum is a child (has children no grandchildren
+// (C) extremum is a grandchild (has grandchildren
 
 // size 0 | 1 | 2   3 | 4   5 ...
 // index    0 | 1 | 2   3 | 4 ... 

@@ -187,6 +187,9 @@ void dfs(graph_t * gptr, int vertex, bool * visited) {
 
 // Breadth-First Search
 void bfs(graph_t * gptr, int start) {
+    if (start < 0 || start >= gptr->size) {
+        return;
+    }
     bool visited[gptr->size];
 
     memset(visited, false, sizeof(visited));
@@ -209,9 +212,9 @@ void bfs(graph_t * gptr, int start) {
             int neighbor = ptr->data;
 
             if (!visited[neighbor]) {
-                visited[neighbor] = true;
                 queue[rear] = neighbor;
                 rear++;
+                visited[neighbor] = true;
             }
             ptr = ptr->next;
         }

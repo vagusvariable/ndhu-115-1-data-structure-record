@@ -4,6 +4,18 @@
 #include <stdlib.h>
 #include <stdbool.h>
 
+// graph
+// G = (V, E)
+// undirected / directed
+
+// graph 表示方式 2
+// adjacency list
+// 每個 vertex 都有一份 linked list，記錄它的鄰居，適合E少的sparse graph
+
+// space complexity: O(V+E)
+// time complexity of checking if 2 vertices are connected: worst O(deg(v))
+// time complexity of finding all neighbors of a vertex: O({deg}(v))
+
 // list: its neighbors
 struct gnode {
     int data;

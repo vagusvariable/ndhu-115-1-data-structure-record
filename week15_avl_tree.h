@@ -1,6 +1,24 @@
 #ifndef __AVL_TREE_H__
 #define __AVL_TREE_H__
 
+// AVL tree
+// self-balanced BST
+// tree height log n
+// |height(left)-height(right)| ≤ 1
+// BF = balance factor = height(left) - height(right)
+
+// LL: right rotation
+// RR: left rotation
+// LR: left rotation + right rotation
+// RL: right rotation + left rotation
+
+// search: O(log n)
+// insert: O(log n)
+// delete: O(log n)
+// find min: O(log n)
+// find max: O(log n)
+// traversal: O(n)
+
 typedef struct avl_node {
     int key;
     int height;

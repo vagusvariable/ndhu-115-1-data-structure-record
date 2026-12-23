@@ -1,6 +1,13 @@
 #ifndef __MAX_HEAP_H__
 #define __MAX_HEAP_H__
 
+// priority queue, heap
+// binary heap: complete binary tree → array
+
+// max / min heap
+// min-heap: root minimum, quick access to element with smallest value
+// max-heap: root maximum, quick access to element with largest value
+
 typedef struct {
     // array to store heap elements
     int * itemset;
